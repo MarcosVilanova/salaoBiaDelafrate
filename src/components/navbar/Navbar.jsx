@@ -16,7 +16,7 @@ function SiteNavbar() {
                         src={salonLogo}
                         alt="Logo"
                         className="ms-2 ms-md-0"
-                        style={{height: "70px"}}
+                        style={{height: "70px", width: "auto"}}
                     />
                 </Navbar.Brand>
 

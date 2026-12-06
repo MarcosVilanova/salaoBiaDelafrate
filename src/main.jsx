@@ -1,4 +1,4 @@
-import {StrictMode} from "react";
+import {createElement, lazy, StrictMode, Suspense} from "react";
 import {createRoot} from "react-dom/client";
 import {BrowserRouter, Route, Routes} from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -9,8 +9,8 @@ import Footer from "./components/footer/footer.jsx";
 import ScrollToTop from "./components/scroll-to-top/ScrollToTop.jsx";
 /* PÁGINAS */
 import HomePage from "./pages/home/HomePage.jsx";
-import ContactPage from "./pages/contact/ContactPage.jsx";
-import ProductsPage from "./pages/products/ProductsPage.jsx";
+const contactPage = lazy(() => import("./pages/contact/ContactPage.jsx"));
+const productsPage = lazy(() => import("./pages/products/ProductsPage.jsx"));
 import "./index.css";
 
 
@@ -19,11 +19,13 @@ createRoot(document.getElementById("root")).render(
         <BrowserRouter>
             <Navbar/>
             <ScrollToTop/>
-            <Routes>
-                <Route path="/" element={<HomePage/>}/>
-                <Route path="/contato" element={<ContactPage/>}/>
-                <Route path="/produtos" element={<ProductsPage/>}/>
-            </Routes>
+            <Suspense fallback={null}>
+                <Routes>
+                    <Route path="/" element={<HomePage/>}/>
+                    <Route path="/contato" element={createElement(contactPage)}/>
+                    <Route path="/produtos" element={createElement(productsPage)}/>
+                </Routes>
+            </Suspense>
             <Footer/>
         </BrowserRouter>
     </StrictMode>,

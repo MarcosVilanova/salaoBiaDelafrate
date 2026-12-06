@@ -10,7 +10,7 @@ function Footer() {
                 <Row className="py-4 align-items-center justify-content-center">
                     <Col xs={12} sm={6} md={4} lg={6} xl={3} className="mb-3">
                         <NavLink to="/">
-                            <img src={footerLogo} alt="Logo Bia Delafrate" className="footer-logo"/>
+                            <img src={footerLogo} alt="Logo Bia Delafrate" className="footer-logo" width={360} height={154}/>
                         </NavLink>
                     </Col>
                     <Col xs={12} sm={6} md={7} lg={6} xl={5} className="d-flex justify-content-center mb-3">

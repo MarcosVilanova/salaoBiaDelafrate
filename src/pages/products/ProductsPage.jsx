@@ -12,8 +12,8 @@ import "./products-page.css";
 const productImageTwo = new URL("../../assets/products/product-02.jpeg", import.meta.url).href;
 const productImageThree = new URL("../../assets/products/product-03.jpeg", import.meta.url).href;
 const products = [
-    { id: 2, imageSource: productImageTwo, priceLabel: "R$180" },
-    { id: 3, imageSource: productImageThree, priceLabel: "R$180" },
+    { id: 2, imageSource: productImageTwo, width: 854, height: 1154, priceLabel: "R$180" },
+    { id: 3, imageSource: productImageThree, width: 977, height: 1325, priceLabel: "R$180" },
 ];
 
 // ========================== COMPONENTE ==========================
@@ -27,7 +27,7 @@ function ProductsPage() {
                     {products.map((product) => (
                         <Col key={product.id} xs={10} sm={6} md={5} lg={4} xl={3}>
                             <Card className="product-card">
-                                <Card.Img src={product.imageSource} alt="Produtos" loading="lazy"/>
+                                <Card.Img src={product.imageSource} alt="Produtos" loading="lazy" width={product.width} height={product.height}/>
                                 <div className="product-card-text">
                                     <p>{product.priceLabel}</p>
                                 </div>

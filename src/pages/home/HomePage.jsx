@@ -22,7 +22,6 @@ import "aos/dist/aos.css";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import "swiper/css/scrollbar";
 import "./home-page.css";
 
 function HomePage() {
@@ -40,8 +39,8 @@ function HomePage() {
                     alt="Imagem Salão Bia Delefrate"
                     className="salon-background-image"
                     fetchPriority="high"
-                    width={1200}
-                    height={800}
+                    width={1440}
+                    height={1311}
                 />
                 <div
                     className="container card-img-overlay d-flex flex-column justify-content-center mt-5"
@@ -127,12 +126,16 @@ function HomePage() {
                             loading="lazy"
                             className="black-salon-logo"
                             alt="Logo Salao Bia Delefrate"
+                            width={340}
+                            height={133}
                         />
                         <img
                             src={biaPortrait}
                             loading="lazy"
                             alt="Imagem da Bia Delefrate"
                             className="img-fluid bia-portrait"
+                            width={677}
+                            height={1000}
                         />
                     </Col>
                 </Row>
@@ -156,8 +159,6 @@ function ServicesSection() {
             <Swiper
                 slidesPerView={4}
                 pagination={{ clickable: true }}
-                lazy={true}
-                preloadImages={false}
                 modules={[Pagination]}
                 breakpoints={{
                     0: { slidesPerView: 1 },
