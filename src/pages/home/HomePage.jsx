@@ -1,11 +1,11 @@
 
 
 // ========================== IMAGENS =============================
-import imagemSalao from "../../assets/Fundos/fundonovo.jpeg";
-import ImagemBiaDelefrate from "../../assets/Fundos/ImagemBiaDelefrate.jpeg";
-import LogoPreta from "../../assets/IconeeLogo/LogoPreta.png";
+import salonBackgroundImage from "../../assets/backgrounds/salon-background.jpeg";
+import biaPortrait from "../../assets/backgrounds/bia-portrait.jpeg";
+import blackSalonLogo from "../../assets/logos-icons/salon-logo-black.png";
 
-import {dataSlideComentarios, dataSlideServicos, dataTransformacao,} from "./data";
+import {customerReviews, serviceSlides, transformations,} from "./home-data";
 
 // ======================== BIBLIOTECAS ===========================
 import { Button, Card, Col, Container, Row } from "react-bootstrap";
@@ -23,9 +23,9 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/scrollbar";
-import "./style.css";
+import "./home-page.css";
 
-function Home() {
+function HomePage() {
     // Inicializa a biblioteca AOS para animações
     useEffect(() => {
         AOS.init({ duration: 1300, once: true });
@@ -34,11 +34,11 @@ function Home() {
     return (
         <>
             {/* Seção de Início com imagem de fundo e botões de ação */}
-            <section className="card cardInicio">
+            <section className="card home-hero">
                 <img
-                    src={imagemSalao}
+                    src={salonBackgroundImage}
                     alt="Imagem Salão Bia Delefrate"
-                    className="imagemSalao"
+                    className="salon-background-image"
                     fetchPriority="high"
                     width={1200}
                     height={800}
@@ -59,18 +59,18 @@ function Home() {
                         <Button
                             href="https://dottovip.com.br/biadelefratelisoperfeito"
                             target="_blank"
-                            className="btn_inicio"
+                            className="primary-action-button"
                         >
                             Agendar Agora
                         </Button>
                         <Button
                             href="https://wa.me/5517988245969?text=Ol%C3%A1%2C%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20ou%20pedir%20um%20or%C3%A7amento%20sobre%20os%20servi%C3%A7os%20do%20sal%C3%A3o."
                             target="_blank"
-                            className="btn_inicio"
+                            className="primary-action-button"
                         >
                             Orçamento / Duvidas
                         </Button>
-                        <Button as={Link} to="/Contato" className="btn_inicio">
+                        <Button as={Link} to="/Contato" className="primary-action-button">
                             Localização
                         </Button>
                     </div>
@@ -78,8 +78,8 @@ function Home() {
             </section>
 
             {/* ============================= SERVIÇOS ============================= */}
-            <Container className="linhaVertical" data-aos="fade-up">
-                <h2 className="titulo mb-4 display-5">Serviços</h2>
+            <Container className="section-container" data-aos="fade-up">
+                <h2 className="section-title mb-4 display-5">Serviços</h2>
                 <Swiper
                     slidesPerView={4}
                     pagination={{ clickable: true }}
@@ -93,18 +93,18 @@ function Home() {
                         1200: { slidesPerView: 4, spaceBetween: 10 },
                     }}
                 >
-                    {dataSlideServicos.map((item) => (
-                        <SwiperSlide key={item.id}>
-                            <Card className="cardServico">
+                    {serviceSlides.map((service) => (
+                        <SwiperSlide key={service.id}>
+                            <Card className="service-card">
                                 <Card.Img
                                     loading="lazy"
-                                    className="imgCard"
-                                    src={item.image}
-                                    alt={item.alt}
+                                    className="service-image"
+                                    src={service.image}
+                                    alt={service.altText}
                                 />
-                                <Card.Body className="bodyCard">
-                                    <Card.Title className="mb-3 titleCard">
-                                        {item.title}
+                                <Card.Body className="service-card-body">
+                                    <Card.Title className="mb-3 service-card-title">
+                                        {service.title}
                                     </Card.Title>
                                 </Card.Body>
                             </Card>
@@ -113,10 +113,10 @@ function Home() {
                 </Swiper>
             </Container>
 
-            <hr className="linhaHorizonal" />
+            <hr className="section-divider" />
 
             {/* Seção Sobre Nós com texto e imagens */}
-            <Container className="linhaVertical" data-aos="fade-up">
+            <Container className="section-container" data-aos="fade-up">
                 <Row className="justify-content-center">
                     <Col
                         xs={10}
@@ -127,8 +127,8 @@ function Home() {
                         xxl={4}
                         className="mb-3 mx-auto mx-md-5"
                     >
-                        <h2 className="mb-3 mt-4 display-5 titulo">Sobre Nós</h2>
-                        <p className="textSobreNos">
+                        <h2 className="mb-3 mt-4 display-5 section-title">Sobre Nós</h2>
+                        <p className="about-description">
                             O Bia Delefrate Liso Perfeito nasceu de um propósito: transformar
                             não só cabelos, mas também a autoestima e a confiança de cada
                             mulher que passa por aqui. Mais do que um salão de beleza, somos
@@ -157,26 +157,26 @@ function Home() {
                         className="d-flex flex-column align-items-center justify-content-center"
                     >
                         <img
-                            src={LogoPreta}
+                            src={blackSalonLogo}
                             loading="lazy"
-                            className="logoPreta"
+                            className="black-salon-logo"
                             alt="Logo Salao Bia Delefrate"
                         />
                         <img
-                            src={ImagemBiaDelefrate}
+                            src={biaPortrait}
                             loading="lazy"
                             alt="Imagem da Bia Delefrate"
-                            className="img-fluid imagemBia"
+                            className="img-fluid bia-portrait"
                         />
                     </Col>
                 </Row>
             </Container>
 
-            <hr className="linhaHorizonal" />
+            <hr className="section-divider" />
 
             {/* Seção Antes e Depois com carrossel de imagens */}
-            <Container className="linhaVertical" data-aos="fade-up">
-                <h2 className="titulo mb-4 display-5">Antes e Depois</h2>
+            <Container className="section-container" data-aos="fade-up">
+                <h2 className="section-title mb-4 display-5">Antes e Depois</h2>
                 <Swiper
                     modules={[Pagination]}
                     slidesPerView={4}
@@ -188,27 +188,27 @@ function Home() {
                         995: { slidesPerView: 3 },
                         1200: { slidesPerView: 4 },
                     }}
-                    className="swiperExterno"
+                    className="transformation-carousel"
                 >
-                    {dataTransformacao.map((item) => (
-                        <SwiperSlide key={item.id}>
-                            <Card className="cardAntesDepois">
+                    {transformations.map((transformation) => (
+                        <SwiperSlide key={transformation.id}>
+                            <Card className="transformation-card">
                                 <Swiper
                                     slidesPerView={1}
                                     navigation
                                     pagination={{ clickable: true }}
                                     modules={[Navigation, Pagination]}
-                                    className="swiperInterno"
+                                    className="transformation-image-carousel"
                                 >
-                                    {item.images.map((img, index) => (
-                                        <SwiperSlide key={index}>
+                                    {transformation.images.map((transformationImage, imageIndex) => (
+                                        <SwiperSlide key={imageIndex}>
                                             <Card.Img
-                                                src={img.src}
+                                                src={transformationImage.imageSource}
                                                 alt="Card Antes/Depois"
-                                                className="imgCardAntesDepois"
+                                                className="transformation-image"
                                                 loading="lazy"
                                             />
-                                            <div className="titulImg">{img.title}</div>
+                                            <div className="transformation-image-title">{transformationImage.title}</div>
                                         </SwiperSlide>
                                     ))}
                                 </Swiper>
@@ -218,11 +218,11 @@ function Home() {
                 </Swiper>
             </Container>
 
-            <hr className="linhaHorizonal" />
+            <hr className="section-divider" />
 
             {/* Seção de Avaliações das clientes */}
-            <Container className="linhaVertical mb-5" data-aos="fade-up">
-                <h2 className="display-5 mb-4 titulo">
+            <Container className="section-container mb-5" data-aos="fade-up">
+                <h2 className="display-5 mb-4 section-title">
                     O que dizem nossas clientes
                 </h2>
                 <Swiper
@@ -237,20 +237,20 @@ function Home() {
                         1440: { slidesPerView: 4, spaceBetween: 40 },
                     }}
                 >
-                    {dataSlideComentarios.map((comentario) => (
-                        <SwiperSlide key={comentario.id}>
-                            <Card className="cardComentario">
+                    {customerReviews.map((review) => (
+                        <SwiperSlide key={review.id}>
+                            <Card className="review-card">
                                 <Card.Body>
                                     <div className="d-flex justify-content-between align-items-center">
-                                        <span className="aspas">❝</span>
-                                        <span className="h4">{comentario.estrela.repeat(5)}</span>
+                                        <span className="review-quote-mark">❝</span>
+                                        <span className="h4">{review.star.repeat(5)}</span>
                                     </div>
                                     <Card.Text className="text-muted">
-                                        {comentario.comentario}
+                                        {review.comment}
                                     </Card.Text>
                                     <div>
-                                        <h3 className="mb-0">{comentario.nome}</h3>
-                                        <p className="sub-info mb-0 text-success">
+                                        <h3 className="mb-0">{review.customerName}</h3>
+                                        <p className="customer-status mb-0 text-success">
                                             Cliente Verificada
                                         </p>
                                     </div>
@@ -264,4 +264,4 @@ function Home() {
     );
 }
 
-export default Home;
+export default HomePage;

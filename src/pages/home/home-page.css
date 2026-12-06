@@ -1,19 +1,19 @@
 /* ============================= INICIO ============================= */
-.cardInicio {
+.home-hero {
     border: none !important;
     color: white !important;
 }
 
-.cardInicio .card-title {
+.home-hero .card-title {
     font-family: "Playfair Display", serif !important;
 }
 
-.cardInicio .card-text {
+.home-hero .card-text {
     font-family: "Open Sans", sans-serif !important;
     font-size: 1.05rem !important;
 }
 
-.imagemSalao {
+.salon-background-image {
     width: 100% !important;
     height: 90vh !important;
     object-fit: cover !important;
@@ -22,19 +22,19 @@
 }
 /* Tablets */
 @media (max-width: 992px) {
-    .imagemSalao {
+    .salon-background-image {
         object-position: center top;
     }
 }
 
 /* Celulares */
 @media (max-width: 768px) {
-    .imagemSalao {
+    .salon-background-image {
         height: 65vh;
         object-position: center top;
     }
 }
-.btn_inicio {
+.primary-action-button {
     background-color: rgba(255, 255, 255, 0.1) !important;
     backdrop-filter: blur(6px) !important;
     -webkit-backdrop-filter: blur(6px) !important;
@@ -50,14 +50,14 @@
     transition: all 0.3s ease !important;
 }
 
-.btn_inicio:hover {
+.primary-action-button:hover {
     background-color: rgba(255, 255, 255, 0.25) !important;
     transform: translateY(-2px) !important;
 }
 
 /* ============================= SERVICO ============================= */
 
-.cardServico {
+.service-card {
     width: 16rem !important;
     height: 400px !important;
     border-radius: 4rem !important;
@@ -66,18 +66,18 @@
     position: relative !important;
 }
 
-.cardServico .titleCard {
+.service-card .service-card-title {
     font-family: "Open Sans", sans-serif !important;
 }
 
-.cardServico .imgCard {
+.service-card .service-image {
     object-fit: cover !important;
     height: 100% !important;
     width: 100% !important;
     border: none !important;
 }
 
-.cardServico .bodyCard {
+.service-card .service-card-body {
     position: absolute !important;
     width: 100% !important;
     height: 100% !important;
@@ -90,19 +90,19 @@
 
 /* ============================= SOBRE NOS ============================= */
 
-.imagemBia {
+.bia-portrait {
     border-radius: 7% !important;
     border: 2px solid rgba(0, 0, 0, 0.76) !important;
 }
 
-.logoPreta {
+.black-salon-logo {
     width: 170px !important;
     display: flex !important;
     padding-bottom: 2.5rem !important;
     justify-self: center !important;
 }
 
-.textSobreNos {
+.about-description {
     color: #000000 !important;
     font-family: "Open Sans", sans-serif !important;
     font-size: 1rem !important;
@@ -112,18 +112,18 @@
 }
 
 @media (max-width: 768px) {
-    .textSobreNos {
+    .about-description {
         font-size: 0.9rem !important;
         line-height: 1.6 !important;
     }
-    .imagemBia{
+    .bia-portrait{
         margin-bottom: 1rem !important;
     }
 }
 
 /* ============================= ANTES / DEPOIS ============================= */
 
-.cardAntesDepois {
+.transformation-card {
     width: 100% !important;
     max-width: 16rem !important;
     height: 400px !important;
@@ -132,14 +132,14 @@
     border: 2px solid black !important;
 }
 
-.imgCardAntesDepois {
+.transformation-image {
     width: 100% !important;
     height: 100% !important;
     object-fit: cover !important;
     border: none !important;
 }
 
-.titulImg {
+.transformation-image-title {
     position: absolute !important;
     bottom: 0 !important;
     width: 100% !important;
@@ -153,13 +153,13 @@
     text-align: center !important;
 }
 
-.swiperInterno {
+.transformation-image-carousel {
     height: 100% !important;
     width: 100% !important;
 }
 
-.swiperInterno .swiper-button-prev,
-.swiperInterno .swiper-button-next {
+.transformation-image-carousel .swiper-button-prev,
+.transformation-image-carousel .swiper-button-next {
     color: #ffffff !important;
     width: 40px !important;
     height: 40px !important;
@@ -167,7 +167,7 @@
 
 /* ============================= COMENTARIOS ============================= */
 
-.cardComentario {
+.review-card {
     border: 2px solid rgb(0, 0, 0) !important;
     border-radius: 12px !important;
     padding: 0 10px 5px 4px !important;
@@ -178,7 +178,7 @@
     height: 320px !important;
 }
 
-.cardComentario .card-text {
+.review-card .card-text {
     color: #343a40 !important;
     font-size: 1rem !important;
     line-height: 1.6 !important;
@@ -189,36 +189,36 @@
     overflow: hidden !important;
 }
 
-.cardComentario h5 {
+.review-card h5 {
     font-weight: 700 !important;
     color: #495057 !important;
     font-family: "Open Sans", sans-serif !important;
 }
 
-.aspas {
+.review-quote-mark {
     font-size: 3rem !important;
     color: #ccc !important;
     font-family: "Georgia", serif !important;
 }
 
-.cardComentario .sub-info {
+.review-card .customer-status {
     font-size: 0.85rem !important;
     color: #000000 !important;
 }
 
 /* GLOBAIS ======================================================*/
 
-.linhaVertical {
+.section-container {
     border-left: 2px solid rgba(119, 125, 101, 0.68)  !important;
     border-right: 2px solid rgba(119, 125, 101, 0.68) !important;
 }
 
-.linhaHorizonal {
+.section-divider {
     border-bottom: 2px solid #777d65 !important;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0)) !important;
 }
 
-.titulo {
+.section-title {
     text-align: center !important;
     font-weight: 500 !important;
     color: #4a4a4a !important;

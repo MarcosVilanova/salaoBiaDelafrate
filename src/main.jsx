@@ -4,25 +4,25 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 /* COMPONENTES */
-import NavComponent from "./components/nav/nav.jsx";
-import Footer from "./components/footer/footer.jsx";
-import ScrollToTop from "./components/ScrollTop/ScrollTop.js";
+import Navbar from "./components/navbar/Navbar.jsx";
+import Footer from "./components/footer/Footer.jsx";
+import ScrollToTop from "./components/scroll-to-top/ScrollToTop.jsx";
 /* PÁGINAS */
-import Home from "./pages/Home/index.jsx";
-import Contato from "./pages/Contato/contato.jsx";
-import Produtos from "./pages/Produtos/produtos.jsx";
+import HomePage from "./pages/home/HomePage.jsx";
+import ContactPage from "./pages/contact/ContactPage.jsx";
+import ProductsPage from "./pages/products/ProductsPage.jsx";
 import "./index.css";
 
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>
         <BrowserRouter>
-            <NavComponent/>
+            <Navbar/>
             <ScrollToTop/>
             <Routes>
-                <Route path="/" element={<Home/>}/>
-                <Route path="/contato" element={<Contato/>}/>
-                <Route path="/produtos" element={<Produtos/>}/>
+                <Route path="/" element={<HomePage/>}/>
+                <Route path="/contato" element={<ContactPage/>}/>
+                <Route path="/produtos" element={<ProductsPage/>}/>
             </Routes>
             <Footer/>
         </BrowserRouter>

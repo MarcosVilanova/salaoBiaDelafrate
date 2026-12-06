@@ -3,17 +3,17 @@ import {NavLink} from "react-router-dom";
 // Bootstrap
 import {Button, Container, Nav, Navbar} from "react-bootstrap";
 // Estilos e imagem
-import "./nav.css";
-import Logo from "../../assets/IconeeLogo/Logo.png";
+import "./navbar.css";
+import salonLogo from "../../assets/logos-icons/salon-logo.png";
 
-function NavComponent() {
+function SiteNavbar() {
     return (
-        <Navbar expand="md" className="fixed-top navFundo">
+        <Navbar expand="md" className="fixed-top navbar-background">
             <Container>
                 {/* Logo */}
                 <Navbar.Brand as={NavLink} to="/">
                     <img
-                        src={Logo}
+                        src={salonLogo}
                         alt="Logo"
                         className="ms-2 ms-md-0"
                         style={{height: "70px"}}
@@ -23,7 +23,7 @@ function NavComponent() {
                 {/* Botão do menu mobile */}
                 <Navbar.Toggle
                     aria-controls="basic-navbar-nav"
-                    className="btn_toggle"
+                    className="navbar-toggle-button"
                 />
 
                 {/* Links da navbar */}
@@ -43,7 +43,7 @@ function NavComponent() {
                         <Button
                             href="https://wa.me/5517988245969?text=Ol%C3%A1%2C%20quero%20agendar%20um%20hor%C3%A1rio"
                             target="_blank"
-                            className="ms-md-4 mt-2 mt-md-0 btn_agendar"
+                            className="ms-md-4 mt-2 mt-md-0 appointment-button"
                         >
                             Agendar
                         </Button>
@@ -54,4 +54,5 @@ function NavComponent() {
     );
 }
 
-export default NavComponent;
+export default SiteNavbar;
+

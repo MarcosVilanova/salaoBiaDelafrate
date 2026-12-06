@@ -5,40 +5,40 @@
     text-align: center;
 }
 
-.logo {
+.footer-logo {
     max-width: 180px;
     height: auto;
     margin: 0 auto;
 }
 
-.subtitulo {
+.footer-subtitle {
     font-size: 0.85rem;
     color: #aaa;
     margin-top: 0.5rem;
 }
 
-.links {
+.footer-links {
     padding: 0;
     margin: 0;
     list-style: none;
 }
 
-.links li {
+.footer-links li {
     margin-bottom: 0.75rem;
 }
 
-.links a {
+.footer-links a {
     color: #ccc;
     text-decoration: none;
     font-size: 0.95rem;
 }
 
-.creditos {
+.footer-credits {
     font-size: 0.8rem;
     color: #777;
 }
 
-.linkCreditos {
+.credits-link {
     text-decoration: none;
     color: #ffffff;
 }
