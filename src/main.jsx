@@ -5,7 +5,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 /* COMPONENTES */
 import Navbar from "./components/navbar/Navbar.jsx";
-import Footer from "./components/footer/Footer.jsx";
+import Footer from "./components/footer/footer.jsx";
 import ScrollToTop from "./components/scroll-to-top/ScrollToTop.jsx";
 /* PÁGINAS */
 import HomePage from "./pages/home/HomePage.jsx";
