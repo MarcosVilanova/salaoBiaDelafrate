@@ -11,15 +11,13 @@ import "./products-page.css";
 // Imagens dos produtos
 const productImageTwo = new URL("../../assets/products/product-02.jpeg", import.meta.url).href;
 const productImageThree = new URL("../../assets/products/product-03.jpeg", import.meta.url).href;
+const products = [
+    { id: 2, imageSource: productImageTwo, priceLabel: "R$180" },
+    { id: 3, imageSource: productImageThree, priceLabel: "R$180" },
+];
 
 // ========================== COMPONENTE ==========================
 function ProductsPage() {
-    // Dados dos produtos
-    const products = [
-        { id: 2, imageSource: productImageTwo, priceLabel: "R$180" },
-        { id: 3, imageSource: productImageThree, priceLabel: "R$180" },
-    ];
-
     return (
         <section className="products-section py-5">
             <Container>

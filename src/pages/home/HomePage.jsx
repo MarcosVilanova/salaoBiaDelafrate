@@ -77,41 +77,7 @@ function HomePage() {
                 </div>
             </section>
 
-            {/* ============================= SERVIÇOS ============================= */}
-            <Container className="section-container" data-aos="fade-up">
-                <h2 className="section-title mb-4 display-5">Serviços</h2>
-                <Swiper
-                    slidesPerView={4}
-                    pagination={{ clickable: true }}
-                    lazy={true}
-                    preloadImages={false}
-                    modules={[Pagination]}
-                    breakpoints={{
-                        0: { slidesPerView: 1 },
-                        576: { slidesPerView: 2, spaceBetween: 10 },
-                        992: { slidesPerView: 3, spaceBetween: 10 },
-                        1200: { slidesPerView: 4, spaceBetween: 10 },
-                    }}
-                >
-                    {serviceSlides.map((service) => (
-                        <SwiperSlide key={service.id}>
-                            <Card className="service-card">
-                                <Card.Img
-                                    loading="lazy"
-                                    className="service-image"
-                                    src={service.image}
-                                    alt={service.altText}
-                                />
-                                <Card.Body className="service-card-body">
-                                    <Card.Title className="mb-3 service-card-title">
-                                        {service.title}
-                                    </Card.Title>
-                                </Card.Body>
-                            </Card>
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
-            </Container>
+            <ServicesSection />
 
             <hr className="section-divider" />
 
@@ -174,93 +140,144 @@ function HomePage() {
 
             <hr className="section-divider" />
 
-            {/* Seção Antes e Depois com carrossel de imagens */}
-            <Container className="section-container" data-aos="fade-up">
-                <h2 className="section-title mb-4 display-5">Antes e Depois</h2>
-                <Swiper
-                    modules={[Pagination]}
-                    slidesPerView={4}
-                    spaceBetween={30}
-                    pagination={{ clickable: true }}
-                    breakpoints={{
-                        0: { slidesPerView: 1 },
-                        768: { slidesPerView: 2 },
-                        995: { slidesPerView: 3 },
-                        1200: { slidesPerView: 4 },
-                    }}
-                    className="transformation-carousel"
-                >
-                    {transformations.map((transformation) => (
-                        <SwiperSlide key={transformation.id}>
-                            <Card className="transformation-card">
-                                <Swiper
-                                    slidesPerView={1}
-                                    navigation
-                                    pagination={{ clickable: true }}
-                                    modules={[Navigation, Pagination]}
-                                    className="transformation-image-carousel"
-                                >
-                                    {transformation.images.map((transformationImage, imageIndex) => (
-                                        <SwiperSlide key={imageIndex}>
-                                            <Card.Img
-                                                src={transformationImage.imageSource}
-                                                alt="Card Antes/Depois"
-                                                className="transformation-image"
-                                                loading="lazy"
-                                            />
-                                            <div className="transformation-image-title">{transformationImage.title}</div>
-                                        </SwiperSlide>
-                                    ))}
-                                </Swiper>
-                            </Card>
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
-            </Container>
+            <TransformationsSection />
 
             <hr className="section-divider" />
 
-            {/* Seção de Avaliações das clientes */}
-            <Container className="section-container mb-5" data-aos="fade-up">
-                <h2 className="display-5 mb-4 section-title">
-                    O que dizem nossas clientes
-                </h2>
-                <Swiper
-                    slidesPerView={4}
-                    pagination={{ clickable: true }}
-                    modules={[Pagination]}
-                    breakpoints={{
-                        0: { slidesPerView: 1, spaceBetween: 15 },
-                        320: { slidesPerView: 1, spaceBetween: 15 },
-                        768: { slidesPerView: 2, spaceBetween: 20 },
-                        1024: { slidesPerView: 4, spaceBetween: 10 },
-                        1440: { slidesPerView: 4, spaceBetween: 40 },
-                    }}
-                >
-                    {customerReviews.map((review) => (
-                        <SwiperSlide key={review.id}>
-                            <Card className="review-card">
-                                <Card.Body>
-                                    <div className="d-flex justify-content-between align-items-center">
-                                        <span className="review-quote-mark">❝</span>
-                                        <span className="h4">{review.star.repeat(5)}</span>
-                                    </div>
-                                    <Card.Text className="text-muted">
-                                        {review.comment}
-                                    </Card.Text>
-                                    <div>
-                                        <h3 className="mb-0">{review.customerName}</h3>
-                                        <p className="customer-status mb-0 text-success">
-                                            Cliente Verificada
-                                        </p>
-                                    </div>
-                                </Card.Body>
-                            </Card>
-                        </SwiperSlide>
-                    ))}
-                </Swiper>
-            </Container>
+            <CustomerReviewsSection />
         </>
+    );
+}
+
+function ServicesSection() {
+    return (
+        <Container className="section-container" data-aos="fade-up">
+            <h2 className="section-title mb-4 display-5">Serviços</h2>
+            <Swiper
+                slidesPerView={4}
+                pagination={{ clickable: true }}
+                lazy={true}
+                preloadImages={false}
+                modules={[Pagination]}
+                breakpoints={{
+                    0: { slidesPerView: 1 },
+                    576: { slidesPerView: 2, spaceBetween: 10 },
+                    992: { slidesPerView: 3, spaceBetween: 10 },
+                    1200: { slidesPerView: 4, spaceBetween: 10 },
+                }}
+            >
+                {serviceSlides.map((service) => (
+                    <SwiperSlide key={service.id}>
+                        <Card className="service-card">
+                            <Card.Img
+                                loading="lazy"
+                                className="service-image"
+                                src={service.image}
+                                alt={service.altText}
+                            />
+                            <Card.Body className="service-card-body">
+                                <Card.Title className="mb-3 service-card-title">
+                                    {service.title}
+                                </Card.Title>
+                            </Card.Body>
+                        </Card>
+                    </SwiperSlide>
+                ))}
+            </Swiper>
+        </Container>
+    );
+}
+
+function TransformationsSection() {
+    return (
+        <Container className="section-container" data-aos="fade-up">
+            <h2 className="section-title mb-4 display-5">Antes e Depois</h2>
+            <Swiper
+                modules={[Pagination]}
+                slidesPerView={4}
+                spaceBetween={30}
+                pagination={{ clickable: true }}
+                breakpoints={{
+                    0: { slidesPerView: 1 },
+                    768: { slidesPerView: 2 },
+                    995: { slidesPerView: 3 },
+                    1200: { slidesPerView: 4 },
+                }}
+                className="transformation-carousel"
+            >
+                {transformations.map((transformation) => (
+                    <SwiperSlide key={transformation.id}>
+                        <Card className="transformation-card">
+                            <Swiper
+                                slidesPerView={1}
+                                navigation
+                                pagination={{ clickable: true }}
+                                modules={[Navigation, Pagination]}
+                                className="transformation-image-carousel"
+                            >
+                                {transformation.images.map((transformationImage, imageIndex) => (
+                                    <SwiperSlide key={imageIndex}>
+                                        <Card.Img
+                                            src={transformationImage.imageSource}
+                                            alt="Card Antes/Depois"
+                                            className="transformation-image"
+                                            loading="lazy"
+                                        />
+                                        <div className="transformation-image-title">
+                                            {transformationImage.title}
+                                        </div>
+                                    </SwiperSlide>
+                                ))}
+                            </Swiper>
+                        </Card>
+                    </SwiperSlide>
+                ))}
+            </Swiper>
+        </Container>
+    );
+}
+
+function CustomerReviewsSection() {
+    return (
+        <Container className="section-container mb-5" data-aos="fade-up">
+            <h2 className="display-5 mb-4 section-title">
+                O que dizem nossas clientes
+            </h2>
+            <Swiper
+                slidesPerView={4}
+                pagination={{ clickable: true }}
+                modules={[Pagination]}
+                breakpoints={{
+                    0: { slidesPerView: 1, spaceBetween: 15 },
+                    320: { slidesPerView: 1, spaceBetween: 15 },
+                    768: { slidesPerView: 2, spaceBetween: 20 },
+                    1024: { slidesPerView: 4, spaceBetween: 10 },
+                    1440: { slidesPerView: 4, spaceBetween: 40 },
+                }}
+            >
+                {customerReviews.map((review) => (
+                    <SwiperSlide key={review.id}>
+                        <Card className="review-card">
+                            <Card.Body>
+                                <div className="d-flex justify-content-between align-items-center">
+                                    <span className="review-quote-mark">❝</span>
+                                    <span className="h4">{review.star.repeat(5)}</span>
+                                </div>
+                                <Card.Text className="text-muted">
+                                    {review.comment}
+                                </Card.Text>
+                                <div>
+                                    <h3 className="mb-0">{review.customerName}</h3>
+                                    <p className="customer-status mb-0 text-success">
+                                        Cliente Verificada
+                                    </p>
+                                </div>
+                            </Card.Body>
+                        </Card>
+                    </SwiperSlide>
+                ))}
+            </Swiper>
+        </Container>
     );
 }
 
